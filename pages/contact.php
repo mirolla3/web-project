@@ -85,7 +85,7 @@
       <h2>Find us</h2>
       <p>123 School Street, Your City</p>
       <!-- Put any school/building image in the images folder and name it school.jpg -->
-      <img src="../images/school.jpg" alt="school building" class="school-img">
+      <img src="../images/school.jpeg" alt="school building" class="school-img">
       <p><a href="#form">Back to the form</a> · <a href="home.php">Back to Home</a></p>
     </section>
 
