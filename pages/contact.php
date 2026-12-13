@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Contact Us | Our School</title>
+
+  <title>Contact Us | Our techacademy</title>
+
   <link rel="stylesheet" href="../styles/contact.css">
 </head>
 <body>
 
   <!-- NAVBAR: replace the file names with your team's real pages -->
   <nav class="navbar">
+
     <a href="home.php" class="brand">TechAcademy</a>
+
+    <a href="home.php" class="brand">Our techacademy</a>
+
     <ul class="menu">
       <li><a href="home.php">Home</a></li>
       <li><a href="about.php">About</a></li>
@@ -83,15 +91,24 @@
 
     <section id="map" class="card">
       <h2>Find us</h2>
+
       <p>123 School Street, Your City</p>
       <!-- Put any school/building image in the images folder and name it school.jpg -->
       <img src="../images/school.jpeg" alt="Our school building" class="school-img">
+      <p>123 techacademy Street, Your City</p>
+      <!-- Put any techacademy/building image in the images folder and name it techacademy.jpg -->
+      <img src="../images/techacademy.jpg" alt="Our techacademy building" class="techacademy-img">
+
       <p><a href="#form">Back to the form</a> · <a href="home.php">Back to Home</a></p>
     </section>
 
   </main>
 
-  
+
+  <footer class="footer">
+    
+  </footer>
+
 
   <script src="../contact.js"></script>
 </body>
