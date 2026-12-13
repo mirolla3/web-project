@@ -91,9 +91,6 @@
 
   </main>
 
-  <footer class="footer">
-    <p>&copy; 2026 school. All rights reserved.</p>
-  </footer>
 
   <script src="../contact.js"></script>
 </body>
