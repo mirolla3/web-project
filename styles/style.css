@@ -1,0 +1,10 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif;}
+body { background: white; color: #333;}
+
+/* schoolbar */
+.schoolbar{ background: #3e6388; display: flex; justify-content: space-between; align-items: center; padding: 15px 30px;}
+.schoolbar .logo{ color: white; font-size: 24px; font-weight: bold; text-decoration: none;}
+.schoolbar ul{ list-style: none; display: flex; gap: 20px;}
+.schoolbar ul li{ position: relative;}
+.schoolbar ul li a{ color: white; text-decoration: none; padding: 10px; display: block;}
+.schoolbar ul li a:hover{ background: #3498db; border-radius: 5px;}
