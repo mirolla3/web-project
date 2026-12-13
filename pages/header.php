@@ -1,5 +1,5 @@
 <?php
-require "functions.php";
+require_once __DIR__ . "/functions.php";
 $current_page = basename($_SERVER["PHP_SELF"]);
 ?>
 <!DOCTYPE html>
@@ -9,7 +9,7 @@ $current_page = basename($_SERVER["PHP_SELF"]);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="TechAcademy offers practical computer science and programming courses.">
     <title><?= isset($page_title) ? e($page_title) . " | " : "" ?>TechAcademy</title>
-    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/style.css"> 
     <?php if (!empty($page_css)): ?><link rel="stylesheet" href="../styles/<?= e($page_css) ?>"><?php endif; ?>
 </head>
 <body>
