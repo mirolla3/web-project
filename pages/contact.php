@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Us | Our School</title>
+  <title>Contact Us | school</title>
   <link rel="stylesheet" href="../styles/contact.css">
 </head>
 <body>
 
-  <!-- NAVBAR: replace the file names with your team's real pages -->
+  <!-- school: replace the file names with your team's real pages -->
   <nav class="navbar">
-    <a href="home.php" class="brand">Our School</a>
+    <a href="home.php" class="brand">school</a>
     <ul class="menu">
       <li><a href="home.php">Home</a></li>
       <li><a href="about.php">About</a></li>
@@ -85,14 +85,14 @@
       <h2>Find us</h2>
       <p>123 School Street, Your City</p>
       <!-- Put any school/building image in the images folder and name it school.jpg -->
-      <img src="../images/school.jpg" alt="Our school building" class="school-img">
+      <img src="../images/school.jpg" alt="school building" class="school-img">
       <p><a href="#form">Back to the form</a> · <a href="home.php">Back to Home</a></p>
     </section>
 
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Our School. All rights reserved.</p>
+    <p>&copy; 2026 school. All rights reserved.</p>
   </footer>
 
   <script src="../contact.js"></script>
