@@ -1,157 +1,156 @@
 <?php
-session_start();
 
-// This page uses the same database as the existing Sign Up page.
-$conn = new mysqli("localhost", "root", "", "school-db");
-if ($conn->connect_error) {
-    die("Database connection failed. Please check the database settings.");
-}
-$conn->set_charset("utf8mb4");
-
-// The Sign In page should set one of these session values after successful login.
-$studentEmail = $_SESSION["student_email"] ?? $_SESSION["email"] ?? "";
-$message = "";
-$messageType = "";
-
-// Handle a student's request to register for a course.
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["course_id"])) {
-    if ($studentEmail === "") {
-        header("Location: login.php");
-        exit;
-    }
-
-    $courseId = filter_input(INPUT_POST, "course_id", FILTER_VALIDATE_INT);
-    $csrfToken = $_POST["csrf_token"] ?? "";
-
-    if (!isset($_SESSION["courses_csrf"]) || !hash_equals($_SESSION["courses_csrf"], $csrfToken)) {
-        $message = "Your request could not be verified. Please refresh the page and try again.";
-        $messageType = "error";
-    } elseif (!$courseId) {
-        $message = "Invalid course selection.";
-        $messageType = "error";
-    } else {
-        // Confirm that the email belongs to a registered student.
-        $studentCheck = $conn->prepare("SELECT email FROM students WHERE email = ? LIMIT 1");
-        $studentCheck->bind_param("s", $studentEmail);
-        $studentCheck->execute();
-        $studentResult = $studentCheck->get_result();
-
-        if ($studentResult->num_rows === 0) {
-            $message = "Your student account was not found. Please sign in again.";
-            $messageType = "error";
-        } else {
-            // A new request starts as pending. An administrator can approve it later.
-            $insert = $conn->prepare(
-                "INSERT INTO enrollments (student_email, course_id, status)
-                 VALUES (?, ?, 'pending')
-                 ON DUPLICATE KEY UPDATE status = IF(status = 'rejected', 'pending', status)"
-            );
-            $insert->bind_param("si", $studentEmail, $courseId);
-
-            if ($insert->execute()) {
-                $message = "Your registration request has been submitted. It is waiting for approval.";
-                $messageType = "success";
-            } else {
-                $message = "We could not submit your request. Please try again.";
-                $messageType = "error";
-            }
-            $insert->close();
-        }
-        $studentCheck->close();
-    }
+function course_escape($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-if (empty($_SESSION["courses_csrf"])) {
-    $_SESSION["courses_csrf"] = bin2hex(random_bytes(32));
-}
+$courses = array(
+    array(
+        'title' => 'Java OOP',
+        'category' => 'Programming',
+        'description' => 'Learn the fundamentals of Object-Oriented Programming, including Classes, Objects, and Inheritance.',
+        'instructor' => 'Ahmed Mohamed',
+        'price' => '1000 EGP',
+        'image' => '../assets/courses/oop.jpg'
+    ),
+    array(
+        'title' => 'Data Structures',
+        'category' => 'Computer Science',
+        'description' => 'Understand how to organize and store data using Arrays, Linked Lists, Stacks, Queues, and Trees.',
+        'instructor' => 'Sara Ahmed',
+        'price' => '2000 EGP',
+        'image' => '../assets/courses/Data-Structures.jpg'
+    ),
+    array(
+        'title' => 'Artificial Intelligence (AI)',
+        'category' => 'Artificial Intelligence',
+        'description' => 'Explore the basics of Artificial Intelligence, Machine Learning, Neural Networks, and how AI systems solve real-world problems.',
+        'instructor' => 'Esraa Mohamed',
+        'price' => '3000 EGP',
+        'image' => '../assets/courses/AI.jpg'
+    ),
+    array(
+        'title' => 'Algorithms',
+        'category' => 'Problem Solving',
+        'description' => 'Learn how to solve problems efficiently using Searching, Sorting, Recursion, and different algorithm techniques.',
+        'instructor' => 'Shaimaa Aly',
+        'price' => '1000 EGP',
+        'image' => '../assets/courses/Algo.jpg'
+    )
+);
 
-// Load all courses and the current student's registration status, if signed in.
-$sql = "SELECT c.course_id, c.course_name, c.teacher_name, c.price,
-               c.description, c.image, e.status AS enrollment_status
-        FROM courses AS c
-        LEFT JOIN enrollments AS e
-          ON e.course_id = c.course_id AND e.student_email = ?
-        ORDER BY c.course_id";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("s", $studentEmail);
-$stmt->execute();
-$courses = $stmt->get_result();
+$categories = array();
+foreach ($courses as $course) {
+    $categories[$course['category']] = $course['category'];
+}
+ksort($categories, SORT_NATURAL | SORT_FLAG_CASE);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Courses</title>
+    <meta name="description" content="Explore available courses and find your next learning opportunity.">
+    <title>Courses | Our School</title>
+    <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/courses.css">
 </head>
-<body>
-    <div class="home-btn">
-        <a href="home.php" class="home-link">Home</a>
+<body class="courses-page">
+    <header class="courses-header">
+
+    <div class="courses-nav">
+
+        <a href="home.php" class="courses-brand">
+            TechAcademy
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="home.php">Home</a>
+
+            <a href="courses.php" class="active">
+                Courses
+            </a>
+
+            <a href="about.php">About</a>
+
+            <a href="contact.php">Contact</a>
+
+            <a href="login.php">Login</a>
+
+            <a href="signup.php">Sign Up</a>
+        </nav>
+
     </div>
 
-    <header class="page-header">
-        <h1>Our Courses</h1>
-        <p class="head">Explore our courses and start learning new skills.</p>
-    </header>
+    <div class="courses-hero">
+        <span class="courses-eyebrow">LEARN SOMETHING NEW</span>
 
-    <?php if ($message !== ""): ?>
-        <p class="message <?php echo htmlspecialchars($messageType); ?>">
-            <?php echo htmlspecialchars($message); ?>
+        <h1>Explore Our Courses</h1>
+
+        <p>
+            Discover courses designed to help you build knowledge
+            and practical skills.
         </p>
-    <?php endif; ?>
+    </div>
 
-    <?php if ($studentEmail === ""): ?>
-        <p class="login-note">Please <a href="login.php">sign in</a> to request access to a course.</p>
-    <?php endif; ?>
+</header>
 
-    <main class="courses-container">
-        <?php if ($courses->num_rows > 0): ?>
-            <?php while ($course = $courses->fetch_assoc()): ?>
-                <?php
-                    $status = $course["enrollment_status"] ?? "not_registered";
-                    $isApproved = ($status === "approved");
-                    $imagePath = "../" . ltrim($course["image"], "/");
-                ?>
-                <article class="course-card">
-                    <img src="<?php echo htmlspecialchars($imagePath); ?>"
-                         alt="<?php echo htmlspecialchars($course["course_name"]); ?>">
-                    <h2><?php echo htmlspecialchars($course["course_name"]); ?></h2>
-                    <p><strong>Teacher:</strong> <?php echo htmlspecialchars($course["teacher_name"]); ?></p>
-                    <p><strong>Price:</strong> <?php echo number_format((float)$course["price"], 2); ?> EGP</p>
-                    <p class="course-description"><strong>Learn:</strong> <?php echo htmlspecialchars($course["description"]); ?></p>
+    <main class="courses-main">
+        <section class="courses-toolbar" aria-label="Find a course">
+            <div class="courses-toolbar-copy">
+                <h2>Available Courses</h2>
+                <p>Find the course that matches your interests.</p>
+            </div>
+            <div class="courses-controls">
+                <label class="visually-hidden" for="course-search">Search courses by title</label>
+                <input type="search" id="course-search" placeholder="Search courses by title..." autocomplete="off">
+                <label class="visually-hidden" for="course-category">Filter by category</label>
+                <select id="course-category">
+                    <option value="all">All categories</option>
+                    <?php foreach ($categories as $category): ?>
+                        <option value="<?php echo course_escape(strtolower($category)); ?>"><?php echo course_escape($category); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </section>
 
-                    <?php if ($isApproved): ?>
-                        <p class="status approved">Your access is approved.</p>
-                        <button class="course-button" type="button" disabled>Enrolled</button>
-                    <?php elseif ($status === "pending"): ?>
-                        <p class="status pending">Your request is waiting for approval.</p>
-                        <button class="course-button" type="button" disabled>Pending Approval</button>
-                    <?php elseif ($status === "rejected"): ?>
-                        <p class="status rejected">Your previous request was not approved.</p>
-                        <form method="POST" class="register-form">
-                            <input type="hidden" name="course_id" value="<?php echo (int)$course["course_id"]; ?>">
-                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["courses_csrf"]); ?>">
-                            <button class="course-button" type="submit">Request Again</button>
-                        </form>
-                    <?php else: ?>
-                        <form method="POST" class="register-form">
-                            <input type="hidden" name="course_id" value="<?php echo (int)$course["course_id"]; ?>">
-                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["courses_csrf"]); ?>">
-                            <button class="course-button" type="submit">Register Now</button>
-                        </form>
-                    <?php endif; ?>
-                </article>
-            <?php endwhile; ?>
+        <?php if (empty($courses)): ?>
+            <div class="courses-message" role="status">
+                <h3>No courses have been added yet</h3>
+                <p>Please check back later for available courses.</p>
+            </div>
         <?php else: ?>
-            <p class="empty-message">No courses are available yet.</p>
+            <div class="courses-grid" id="courses-grid">
+                <?php foreach ($courses as $course): ?>
+                    <article class="course-card"
+                        data-title="<?php echo course_escape(strtolower($course['title'])); ?>"
+                        data-category="<?php echo course_escape(strtolower($course['category'])); ?>">
+                        <div class="course-image-wrap">
+                            <img src="<?php echo course_escape($course['image']); ?>"
+                                 alt="<?php echo course_escape($course['title']); ?> course image"
+                                 loading="lazy">
+                            <span class="course-category"><?php echo course_escape($course['category']); ?></span>
+                        </div>
+                        <div class="course-card-content">
+                            <h3><?php echo course_escape($course['title']); ?></h3>
+                            <p class="course-description"><?php echo course_escape($course['description']); ?></p>
+                            <div class="course-meta">
+                                <p><span>Instructor</span><?php echo course_escape($course['instructor']); ?></p>
+                                <p><span>Price</span><?php echo course_escape($course['price']); ?></p>
+                            </div>
+                            <a class="course-register" href="signup.php">Register Now <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+            <p class="courses-no-results" id="courses-no-results" hidden>No courses match your search. Try another title or category.</p>
         <?php endif; ?>
     </main>
 
-    <script src="../scripts/courses.js"></script>
+    <footer class="courses-footer">
+        <p>&copy; <?php echo date('Y'); ?> Our School. All rights reserved.</p>
+    </footer>
+    <script src="../scripts/courses.js" defer></script>
 </body>
 </html>
-<?php
-$stmt->close();
-$conn->close();
-?>
