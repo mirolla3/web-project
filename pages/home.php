@@ -40,3 +40,4 @@ require "header.php";
     </div>
     <p class="anchor-link"><a href="#top">Back to the top ↑</a></p>
 </section>
+<script src="../scripts/home.js"></script>

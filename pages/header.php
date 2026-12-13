@@ -10,7 +10,8 @@ $current_page = basename($_SERVER["PHP_SELF"]);
     <meta name="description" content="TechAcademy offers practical computer science and programming courses.">
     <title><?= isset($page_title) ? e($page_title) . " | " : "" ?>TechAcademy</title>
     <link rel="stylesheet" href="../styles/style.css"> 
-    <?php if (!empty($page_css)): ?><link rel="stylesheet" href="../styles/<?= e($page_css) ?>"><?php endif; ?>
+    <?php if (!empty($page_css)): ?>
+    <link rel="stylesheet" href="../styles/<?= e($page_css) ?>"><?php endif; ?>
 </head>
 <body>
 <header class="site-header">
