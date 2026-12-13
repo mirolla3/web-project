@@ -148,9 +148,6 @@ ksort($categories, SORT_NATURAL | SORT_FLAG_CASE);
         <?php endif; ?>
     </main>
 
-    <footer class="courses-footer">
-        <p>&copy; <?php echo date('Y'); ?> Our School. All rights reserved.</p>
-    </footer>
     <script src="../scripts/courses.js" defer></script>
 </body>
 </html>
